@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Air Juggler 🎈</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body>
+
+<div class="game-container">
+
+
+    <!-- =========================
+         MAIN MENU
+    ========================== -->
+
+    <div
+        id="mainMenu"
+        class="menu-screen">
+
+        <div class="menu-content">
+
+            <div class="game-logo">
+                🎈
+            </div>
+
+            <h1>
+                AIR JUGGLER
+            </h1>
+
+            <p class="tagline">
+                GESTURE CONTROLLED
+            </p>
+
+            <p class="hand-text">
+                ✋ No keyboard. No mouse.
+            </p>
+
+
+            <button
+                id="playBtn"
+                class="menu-button">
+
+                PLAY GAME
+
+            </button>
+
+
+            <button
+                id="howToBtn"
+                class="menu-button secondary">
+
+                HOW TO PLAY
+
+            </button>
+
+
+            <div class="menu-highscore">
+
+                🏆 HIGH SCORE
+
+                <span id="menuHighScore">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         DIFFICULTY SCREEN
+    ========================== -->
+
+    <div
+        id="difficultyScreen"
+        class="menu-screen hidden">
+
+        <div class="menu-content">
+
+            <h2>
+                SELECT DIFFICULTY
+            </h2>
+
+            <p class="tagline">
+                How good is your juggling? 🎯
+            </p>
+
+
+            <button
+                id="easyBtn"
+                class="difficulty easy">
+
+                🟢 EASY
+
+                <span>
+                    Relaxed gameplay
+                </span>
+
+            </button>
+
+
+            <button
+                id="mediumBtn"
+                class="difficulty medium">
+
+                🟡 MEDIUM
+
+                <span>
+                    Normal challenge
+                </span>
+
+            </button>
+
+
+            <button
+                id="hardBtn"
+                class="difficulty hard">
+
+                🔴 HARD
+
+                <span>
+                    Extreme challenge
+                </span>
+
+            </button>
+
+
+            <button
+                id="backBtn"
+                class="back-button">
+
+                ← BACK
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         HOW TO PLAY
+    ========================== -->
+
+    <div
+        id="instructionsScreen"
+        class="menu-screen hidden">
+
+        <div class="menu-content">
+
+            <h2>
+                HOW TO PLAY 🎮
+            </h2>
+
+
+            <div class="instruction-card">
+
+                <div>
+                    ✋
+                </div>
+
+                <p>
+                    Move your index finger
+                    in front of the camera.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-card">
+
+                <div>
+                    🟢
+                </div>
+
+                <p>
+                    Hit blue balls to
+                    earn points.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-card">
+
+                <div>
+                    ⭐
+                </div>
+
+                <p>
+                    Bonus balls give
+                    extra points.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-card">
+
+                <div>
+                    💣
+                </div>
+
+                <p>
+                    Avoid bombs!
+                </p>
+
+            </div>
+
+
+            <div class="instruction-card">
+
+                <div>
+                    🔥
+                </div>
+
+                <p>
+                    Consecutive hits
+                    create combos.
+                </p>
+
+            </div>
+
+
+            <button
+                id="instructionsBackBtn"
+                class="back-button">
+
+                ← BACK
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         GAME
+    ========================== -->
+
+    <div
+        id="gameScreen"
+        class="hidden">
+
+
+        <!-- TITLE -->
+
+        <div class="title-area">
+
+            <h1>
+                🎈 AIR JUGGLER
+            </h1>
+
+            <p>
+                Control the game with
+                your hand ✋
+            </p>
+
+        </div>
+
+
+        <!-- GAME INFORMATION -->
+
+        <div class="game-info">
+
+
+            <div class="stat">
+
+                <span class="label">
+                    SCORE
+                </span>
+
+                <span id="score">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="label">
+                    COMBO
+                </span>
+
+                <span id="combo">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="label">
+                    LIVES
+                </span>
+
+                <span id="lives">
+                    5
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="label">
+                    HIGH SCORE
+                </span>
+
+                <span id="highScore">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- GAME AREA -->
+
+        <div class="game-area">
+
+
+            <video
+                id="webcam"
+                autoplay
+                playsinline
+                muted>
+            </video>
+
+
+            <canvas
+                id="gameCanvas">
+            </canvas>
+
+
+            <!-- GAME OVER -->
+
+            <div
+                id="gameOverScreen"
+                class="screen hidden">
+
+                <div class="screen-box">
+
+                    <h2>
+                        GAME OVER 😢
+                    </h2>
+
+                    <p>
+                        Your Score:
+                        <strong id="finalScore">
+                            0
+                        </strong>
+                    </p>
+
+                    <p>
+                        Best Score:
+                        <strong id="finalHighScore">
+                            0
+                        </strong>
+                    </p>
+
+
+                    <button
+                        id="restartBtn">
+
+                        PLAY AGAIN
+
+                    </button>
+
+
+                    <button
+                        id="menuBtn"
+                        class="small-button">
+
+                        MAIN MENU
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAUSE BUTTON -->
+
+            <button
+                id="pauseBtn"
+                class="pause-button">
+
+                ⏸
+
+            </button>
+
+
+            <!-- PAUSE SCREEN -->
+
+            <div
+                id="pauseScreen"
+                class="screen hidden">
+
+                <div class="screen-box">
+
+                    <h2>
+                        GAME PAUSED ⏸
+                    </h2>
+
+                    <button
+                        id="resumeBtn">
+
+                        RESUME
+
+                    </button>
+
+                    <button
+                        id="pauseMenuBtn"
+                        class="small-button">
+
+                        MAIN MENU
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div id="status">
+
+            Camera not started
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================
+     TENSORFLOW.JS
+================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+
+
+<!-- GAME -->
+
+<script src="game.js"></script>
+
+
+</body>
+
+</html>
